@@ -1,0 +1,20 @@
+[package]
+name         = "credit-flow"
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.92"
+license      = "Apache-2.0 OR MIT"
+authors      = ["Henrik Ma Johansson <dahankzter@gmail.com>"]
+repository   = "https://github.com/slipstreamhq/credit-flow"
+readme       = "README.md"
+description  = "Pure-Rust, runtime-agnostic #![no_std] credit-based end-to-end network backpressure state machines (CreditWindow and InboundCreditTracker)."
+keywords     = ["backpressure", "flow-control", "credits", "sans-io", "no-std"]
+categories   = ["asynchronous", "concurrency", "network-programming", "no-std"]
+
+[dependencies]
+
+[target.'cfg(loom)'.dev-dependencies]
+loom = { version = "0.7", features = ["futures"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)', 'cfg(loom)'] }
